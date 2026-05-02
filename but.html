@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>P90XAIM - Free Fire Portfolio</title>
+    <title>P90XAIM - Gaming Store</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
@@ -55,6 +55,7 @@
             background: #222;
             color: white;
             text-align: center;
+            font-weight: bold;
         }
 
         button {
@@ -97,12 +98,24 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 12px;
+            font-size: 10px;
             background: #111;
+            text-transform: uppercase;
         }
 
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .user-badge {
+            background: var(--gold);
+            color: black;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
 
         .stats-grid {
             display: grid;
@@ -131,35 +144,42 @@
         }
 
         .social-links a { font-size: 1.6rem; color: white; text-decoration: none; }
+
+        .detail-list {
+            text-align: left;
+            font-size: 0.85rem;
+            color: #ddd;
+            margin: 15px 0;
+            padding: 0;
+            list-style: none;
+        }
+        .detail-list li { margin-bottom: 8px; border-left: 2px solid var(--gold); padding-left: 10px; }
     </style>
 </head>
 <body>
 
     <div id="login-page" class="main-card">
-        <h2 style="color: var(--primary); margin-bottom: 5px;">P90XAIM PORTFOLIO</h2>
-        <p style="color: var(--gold); font-style: italic; font-size: 0.8rem; margin-bottom: 20px;">Please use headphones 🎧</p>
-        <input type="text" id="username" placeholder="Enter Nickname">
-        <button onclick="showPage('portfolio-page')">ENTER LOBBY</button>
+        <h2 style="color: var(--primary); margin-bottom: 5px;">P90XAIM STORE</h2>
+        <p style="color: var(--gold); font-size: 0.8rem; margin-bottom: 15px;">Official Gaming & Data Hub</p>
+        <input type="text" id="username" placeholder="Create Username">
+        <button onclick="createAccount()">CREATE ACCOUNT</button>
+        <p style="font-size: 0.7rem; color: #888; margin-top: 10px;">Please use headphones for better experience 🎧</p>
     </div>
 
     <div id="portfolio-page" class="main-card hidden">
-        <h2 style="margin: 0;">Hello, <span id="display-name" style="color: var(--gold);"></span></h2>
-        <div class="cd-container">P90XAIM</div>
+        <div class="user-badge"><i class="fas fa-user"></i> <span id="user-display"></span></div>
+        <h2 style="margin: 0; font-size: 1.2rem;">GAMING STORE</h2>
+        <div class="cd-container">P90XAIM STORE</div>
 
         <button class="game-btn" onclick="showPage('game-stats-page')">
-            <i class="fas fa-gamepad"></i> FREE FIRE MENU
+            <i class="fas fa-gamepad"></i> FREE FIRE PLAYER MENU
         </button>
 
-        <div style="margin-top: 10px;">
-            <button class="service-btn" onclick="showPage('id-sell-page')">
-                <i class="fas fa-shopping-cart"></i> ID Selling Service
-            </button>
-            <button class="service-btn" onclick="showPage('fake-number-page')">
-                <i class="fas fa-phone-alt"></i> Fake Numbers
-            </button>
-            <button class="service-btn" onclick="showPage('tiktok-page')">
-                <i class="fab fa-tiktok"></i> UK TikTok
-            </button>
+        <div style="margin-top: 10px; max-height: 200px; overflow-y: auto;">
+            <button class="service-btn" onclick="showPage('num-details-page')"><i class="fas fa-search"></i> Number Details</button>
+            <button class="service-btn" onclick="showPage('id-sell-page')">ID Selling Service</button>
+            <button class="service-btn" onclick="showPage('fake-number-page')">Fake Numbers</button>
+            <button class="service-btn" onclick="showPage('tiktok-page')">UK TikTok</button>
         </div>
 
         <div class="social-links">
@@ -170,6 +190,7 @@
     </div>
 
     <div id="game-stats-page" class="main-card hidden">
+        <div class="user-badge" id="user-display-stats"></div>
         <h2 style="color: var(--primary); margin-bottom: 5px;">PLAYER MENU</h2>
         <div class="stats-grid">
             <div class="stat-item"><span>Main UID</span>4536663538</div>
@@ -182,32 +203,41 @@
         <button style="background: var(--whatsapp); font-size: 0.85rem;" onclick="window.open('https://wa.me/923134004221?text=Hello%20P90XAIM,%20I%20want%20to%20join%20your%20Guild%20donxGbz!')">
             <i class="fab fa-whatsapp"></i> JOIN GUILD donxGbz
         </button>
-        <button class="back-btn" onclick="showPage('portfolio-page')">BACK TO LOBBY</button>
+        <button class="back-btn" onclick="showPage('portfolio-page')">BACK TO STORE</button>
+    </div>
+
+    <div id="num-details-page" class="main-card hidden">
+        <div class="user-badge" id="user-display-num"></div>
+        <h2 style="color: var(--gold);"><i class="fas fa-id-card"></i> NUMBER DETAILS</h2>
+        <ul class="detail-list">
+            <li>Fresh 2024-25 Data Available</li>
+            <li>Owner Name & CNIC Details</li>
+            <li>Address & More Information</li>
+            <li>100% Correct Results - Less Price</li>
+        </ul>
+        <button style="background: var(--whatsapp);" onclick="window.open('https://wa.me/923134004221?text=Hello%20P90XAIM,%20I%20want%20to%20get%20Number/SIM%20Details')">SEND NUMBER ON WHATSAPP</button>
+        <button class="back-btn" onclick="showPage('portfolio-page')">BACK</button>
     </div>
 
     <div id="id-sell-page" class="main-card hidden">
-        <h2 style="color: var(--gold);"><i class="fas fa-user-tag"></i> ID SELLING</h2>
-        <p style="font-size: 0.9rem;">Buy or Sell High-Level Free Fire IDs</p>
-        <ul style="text-align: left; font-size: 0.85rem; color: #ccc;">
-            <li>Safe & Secure Deals</li>
-            <li>Old & Rare Collections</li>
-            <li>Fast Account Transfer</li>
-        </ul>
-        <button style="background: var(--whatsapp);" onclick="window.open('https://wa.me/923134004221?text=Hello%20P90XAIM,%20I%20want%20to%20Buy/Sell%20a%20Free%20Fire%20ID')">
-            <i class="fab fa-whatsapp"></i> CONTACT TO DEAL
-        </button>
-        <button class="back-btn" onclick="showPage('portfolio-page')">BACK TO MENU</button>
+        <div class="user-badge" id="user-display-id"></div>
+        <h2 style="color: var(--gold);">ID SELLING</h2>
+        <ul class="detail-list"><li>Rare Accounts</li><li>Secure Deals</li><li>Less Price</li></ul>
+        <button style="background: var(--whatsapp);" onclick="window.open('https://wa.me/923134004221?text=ID%20Deal')">CONTACT</button>
+        <button class="back-btn" onclick="showPage('portfolio-page')">BACK</button>
     </div>
 
     <div id="fake-number-page" class="main-card hidden">
+        <div class="user-badge" id="user-display-fake"></div>
         <h2 style="color: var(--gold);">FAKE NUMBERS</h2>
-        <button style="background: var(--whatsapp);" onclick="window.open('https://wa.me/923134004221?text=I%20need%20Fake%20Number%20details')">WHATSAPP CONTACT</button>
+        <button style="background: var(--whatsapp);" onclick="window.open('https://wa.me/923134004221?text=Fake%20Number')">GET DETAILS</button>
         <button class="back-btn" onclick="showPage('portfolio-page')">BACK</button>
     </div>
 
     <div id="tiktok-page" class="main-card hidden">
+        <div class="user-badge" id="user-display-tk"></div>
         <h2 style="color: var(--gold);">UK TIKTOK</h2>
-        <button style="background: var(--whatsapp);" onclick="window.open('https://wa.me/923134004221?text=I%20need%20UK%20TikTok%20Account%20details')">WHATSAPP CONTACT</button>
+        <button style="background: var(--whatsapp);" onclick="window.open('https://wa.me/923134004221?text=UK%20TikTok')">BUY NOW</button>
         <button class="back-btn" onclick="showPage('portfolio-page')">BACK</button>
     </div>
 
@@ -216,13 +246,24 @@
     </audio>
 
     <script>
-        function showPage(pageId) {
-            if(pageId === 'portfolio-page') {
-                const user = document.getElementById('username').value;
-                if(user.trim() === "") { alert("Enter Nickname!"); return; }
-                document.getElementById('display-name').innerText = user;
-                document.getElementById('bgMusic').play().catch(() => {});
+        function createAccount() {
+            const name = document.getElementById('username').value;
+            if(name.trim() === "") {
+                alert("Please enter a username!");
+                return;
             }
+            // Update username in all badges
+            document.querySelectorAll('[id^="user-display"]').forEach(el => {
+                el.innerText = name.toUpperCase();
+            });
+            
+            // Play music and show main page
+            const music = document.getElementById('bgMusic');
+            music.play().catch(() => {});
+            showPage('portfolio-page');
+        }
+
+        function showPage(pageId) {
             document.querySelectorAll('.main-card').forEach(card => card.classList.add('hidden'));
             document.getElementById(pageId).classList.remove('hidden');
         }
